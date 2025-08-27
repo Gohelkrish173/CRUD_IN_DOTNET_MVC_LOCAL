@@ -1,0 +1,35 @@
+﻿@model StateModel;
+
+<h1>State Add Edit Form </h1>
+
+<h2>@TempData["Message"]</h2>
+
+<form method="post" asp-action="StateSave" asp-controller="State">
+
+    <label asp-for="StateName">StateName</label>
+    <input type="text" asp-for="StateName" placeholder="Enter Country Name" />
+    <span asp-validation-for="StateName"></span>
+
+    <label asp-for="StateCode">StateCode</label>
+    <input type="text" asp-for="StateCode" placeholder="Enter Country Name" />
+    <span asp-validation-for="StateCode"></span>
+
+    <label asp-for="StateCode">CountryName</label>
+    <select asp-for="CountryID">
+        <option value="">select Country</option>
+        @foreach (CountryDropDownModel x in ViewBag.CountryList)
+        {
+            <option value="@x.CountryID">@x.CountryName</option>
+        }
+    </select>
+    <span asp-validation-for="StateCode"></span>
+
+    <input type="hidden" asp-for="StateID" />
+
+    <button type="submit">Submit</button>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

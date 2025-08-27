@@ -1,0 +1,33 @@
+﻿@model List<UserModel>;
+
+<div>
+    <table>
+        <thead>
+            <tr>
+                <th>UserID</th>
+                <th>UserName</th>
+                <th>MobileNo</th>
+                <th>CustomerName</th>
+                <th>Gender</th>
+                <th>Hobbies</th>
+                <th>Birthdate</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(UserModel u in Model)
+            {
+                <tr>
+                    <td>@u.UserID</td>
+                    <td>@u.UserName</td>
+                    <td>@u.MobileNo</td>
+                    <td>@u.CustomerName</td>
+                    <td>@u.Gender</td>
+                    <td>@u.Hobbies</td>
+                    <td>@u.BirthDate</td>
+                    <td>Butons</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

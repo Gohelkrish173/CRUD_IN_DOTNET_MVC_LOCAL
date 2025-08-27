@@ -1,0 +1,45 @@
+﻿@model List<StateModel>;
+
+
+<span>@TempData["Message"]</span>
+
+<div>
+    <h1>State</h1>
+
+    <button>
+        <a asp-action="AddEdit" asp-controller="State">Add Country</a>
+    </button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>StateID</th>
+                <th>
+                    CountryID
+                </th>
+                <th>Name</th>
+                <th>Code</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (StateModel x in Model)
+            {
+                <tr>
+                    <td>@x.StateID</td>
+                    <td>@x.CountryID</td>
+                    <td>@x.StateName</td>
+                    <td>@x.StateCode</td>
+                    <td>
+                        <button>
+                            <a asp-action="Delete" asp-controller="State" asp-route-ID="@x.StateID">Delete</a>
+                        </button>
+                        <button>
+                            <a asp-action="AddEdit" asp-controller="State" asp-route-ID="@x.StateID">Edit</a>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

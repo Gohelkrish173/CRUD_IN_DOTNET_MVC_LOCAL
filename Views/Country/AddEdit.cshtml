@@ -1,0 +1,20 @@
+﻿@model CountryModel;
+
+<h1>Country Add Edit Form </h1>
+
+<h2>@TempData["Message"]</h2>
+
+<form method="post" asp-action="CountrySave" asp-controller="Country">
+
+    <label asp-for="CountryName">CountryName</label>
+    <input type="text" asp-for="CountryName" placeholder="Enter Country Name" />
+    <span asp-validation-for="CountryName"></span>
+
+    <label asp-for="CountryCode">CountryCode</label>
+    <input type="text" asp-for="CountryCode" placeholder="Enter Country Name" />
+    <span asp-validation-for="CountryCode"></span>
+
+    <input type="hidden" asp-for="CountryID" />
+
+    <button type="submit" >Submit</button>
+</form>

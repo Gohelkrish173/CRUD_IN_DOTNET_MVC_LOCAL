@@ -1,0 +1,55 @@
+﻿@model UserModel;
+
+<h1>User Add Edit Form </h1>
+
+<h2>@TempData["Message"]</h2>
+
+<form method="post" asp-action="UserSave" asp-controller="User">
+
+    <label asp-for="UserName">UserName</label>
+    <input type="text" asp-for="UserName" placeholder="Enter Country Name" />
+    <span asp-validation-for="UserName"></span>
+
+    <label asp-for="MobileNo">MobileNo</label>
+    <input type="text" asp-for="MobileNo" placeholder="Enter Country Name" />
+    <span asp-validation-for="MobileNo"></span>
+
+    <label asp-for="CustomerID">CountryName</label>
+    <select asp-for="CustomerID">
+        <option value="">select Country</option>
+        @foreach (CustomerDropDown x in ViewBag.CustomerList)
+        {
+            <option value="@x.CustomerID">@x.Name</option>
+        }
+    </select>
+    <span asp-validation-for="CustomerID"></span>
+
+    <label asp-for="Gender">Gender</label>
+    <input type="radio" asp-for="Gender" value="Male"/> Male <br />
+    <input type="radio" asp-for="Gender" value="Female" /> Female <br />
+
+
+    <label asp-for="Hobbies">Hobbies</label>
+    @for (int i = 0; i < Model.Hobbies.Count; i++)
+    {
+        <input type="checkbox" asp-for="Hobbies[@i].IsSelected" />
+        <label>@Model.Hobbies[i].Name</label>
+
+        <!-- hidden input to preserve Name during post -->
+        <input type="hidden" asp-for="Hobbies[@i].Name" />
+        <br />
+    }
+
+    <label asp-for="BirthDate">BirthDate</label>
+    <input type="datetime" asp-for="BirthDate"/>
+    <span asp-validation-for="BirthDate"></span>
+
+    <input type="hidden" asp-for="UserID" />
+
+    <button type="submit">Submit</button>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
